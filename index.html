@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for Bithika</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load custom fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Configure Tailwind to use the custom fonts --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        // This is the "beautiful font" you requested
+                        dancing: ['"Dancing Script"', 'cursive'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        /* Apply a base font to the whole page */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Prevent scrollbars since pages are layered */
+            overflow: hidden;
+        }
+        /* Ensure pages transition smoothly (optional) */
+        .page {
+            /* This is the "slow load" animation */
+            transition: opacity 0.5s ease-in-out;
+            /* Pages will now stack on top of each other */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* A simple blinking cursor for the typewriter effect */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: currentColor;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom styles for WhatsApp-like page */
+        .whatsapp-bg {
+            background-color: #ECE5DD; /* Light grey WhatsApp background */
+            background-image: url('https://www.transparenttextures.com/patterns/notebook.png'); /* Subtle texture */
+            overflow-y: auto; /* Enable scrolling if content is too tall */
+        }
+        .whatsapp-header {
+            background-color: #075E54; /* Dark green WhatsApp header */
+        }
+        .whatsapp-message-bubble-sent {
+            background-color: #DCF8C6; /* Light green for sent messages */
+            border-radius: 0.75rem 0.75rem 0.125rem 0.75rem; /* Rounded corners with pointy bottom-right */
+        }
+        .whatsapp-message-bubble-received {
+            background-color: #FFFFFF; /* White for received messages */
+            border-radius: 0.75rem 0.75rem 0.75rem 0.125rem; /* Rounded corners with pointy bottom-left */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 
+      Page 1: Welcome Message
+      This page is visible by default.
+      Note the new classes for positioning and opacity.
+    --><div id="page-1" class="page block opacity-100 pointer-events-auto">
+        <div class="h-screen w-full flex flex-col justify-center items-center text-center p-6 bg-gradient-to-br from-pink-300 via-purple-300 to-indigo-400">
+            
+            <!-- The beautiful font text --><h1 class="text-5xl md:text-7xl font-dancing text-white text-center shadow-text-lg" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.2);">
+                Hare Krishna!<br>Miss Bithika Sarkar
+            </h1>
+            
+            <!-- The first surprise button --><button 
+                onclick="showPage('page-2')"
+                class="mt-12 px-8 py-4 bg-white text-purple-600 font-bold text-lg rounded-full shadow-xl transform transition-all duration-300 hover:scale-110 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-75"
+            >
+                CLICK ME FOR A SURPRISE
+            </button>
+        </div>
+    </div>
+
+    <!-- 
+      Page 2: Birthday Message
+      This page is hidden by default.
+      Note the new classes for positioning and opacity.
+    --><div id="page-2" class="page hidden opacity-0 pointer-events-none">
+        <div class="h-screen w-full flex flex-col justify-center items-center p-6 bg-amber-700" style="background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');">
+            
+            <!-- This container creates the "retro style margin" effect --><div class="w-full max-w-2xl bg-white shadow-2xl rounded-lg border-[20px] border-amber-900 shadow-inner-lg p-6 md:p-10">
+                
+                <!-- 
+                  The heading text has been removed as requested.
+                -->
+                
+                <!-- 
+                  The paragraph text is now updated with your new message.
+                --><p id="birthday-message"
+                   data-text="প্রথম লাইন গুলি বাংলায় লিখছি,<br>আমি জানি তোর জীবনে অনেক দুঃখ, তোর মাথায় অনেক ব্যথা, তোর কপাল পোড়া আরো নানান রকমের ঝামেলা কিন্তু তোকে যেই কথাটা বলেছিলাম কারোর ওপর হোক না হোক ভগবানের ওপর বিশ্বাস রাখ সব কিছু একদিন ঠিক হয়ে যাবে । <br><br>I am not good in writing long paragraphs par jitna bol skta tha bol diya<br><br>এই বছরটা তোর ভালো কাটুক একটু পাঁকছুয়াল হ ভগবান তোকে সতবুদ্ধি দেয় যেন<br><br>।।রাধে রাধে।।"
+                   class="text-lg md:text-xl text-gray-700 text-center leading-relaxed">
+                </p>
+
+                <!-- The second surprise button --><div class="text-center">
+                    <button 
+                        onclick="showPage('page-3')"
+                        class="mt-10 px-8 py-4 bg-amber-700 text-white font-bold text-lg rounded-full shadow-xl transform transition-all duration-300 hover:scale-110 hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-opacity-75"
+                    >
+                        CLICK ME FOR A SURPRISE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+      Page 3: WhatsApp Screenshot Dummy
+      This page is hidden by default.
+      Note the new classes for positioning and opacity.
+    --><div id="page-3" class="page hidden opacity-0 pointer-events-none">
+        <div class="h-screen w-full flex flex-col whatsapp-bg">
+            <!-- WhatsApp Header --><div class="whatsapp-header w-full py-3 px-4 flex items-center justify-between shadow-md z-10">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-6 h-6 mr-3">
+                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-2.625.75c-.193 0-.396.033-.59.096A12.716 12.716 0 0 0 12 3.75c1.875 0 3.637.525 5.145 1.432A9.223 9.223 0 0 1 12 2.25a9.715 9.715 0 0 0-2.625.75ZM5.803 5.688A8.96 8.96 0 0 1 12 4.5c1.571 0 3.064.444 4.363 1.229a8.973 8.973 0 0 1-1.048 4.295A11.002 11.002 0 0 1 12 8.25c-1.603 0-3.155.432-4.47 1.2A8.979 8.979 0 0 1 5.803 5.69ZM2.96 6.556A11.196 11.196 0 0 0 2.25 12c0 2.274.62 4.406 1.705 6.207a9.782 9.782 0 0 0 1.942 2.052A12.716 12.716 0 0 0 12 21.75c2.31 0 4.451-.663 6.273-1.815a9.782 9.782 0 0 0 1.942-2.052 11.196 11.196 0 0 0 1.705-6.207c0-2.274-.62-4.406-1.705-6.207a9.76 9.76 0 0 0-1.942-2.052A12.716 12.716 0 0 0 12 2.25c-2.31 0-4.451.663-6.273 1.815a9.76 9.76 0 0 0-1.942 2.052ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-white text-xl font-semibold">Bithi</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-6 h-6"><path fill-rule="evenodd" d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM10.5 12a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM12 19.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" clip-rule="evenodd" /></svg>
+                </div>
+            </div>
+
+            <!-- WhatsApp Chat Area --><div class="flex-1 p-4 overflow-y-auto flex flex-col justify-end">
+                <!-- A "You" message --><div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-1" 
+                         data-text="Happy Birthday, Bithi! 🎂🥳 Wishing you all the best on your special day! ❤️"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+                
+                <!-- New Messages from friends, sent by "You" -->
+                <div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-2" 
+                         data-text="Happy Birthaday Moti from Thimpu"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-3" 
+                         data-text="Happy Birthday my favourite Vaishnav from Shivi"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-4" 
+                         data-text="শুভ জন্মদিন from Aap sab ka favtt সায়ন"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-5" 
+                         data-text="Happy Birthday Didi from Piyush chota bhai"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end mb-2">
+                    <div id="whatsapp-message-6" 
+                         data-text="Happy birthday meri behn ki taraf se"
+                         class="whatsapp-message-bubble-sent max-w-[80%] p-3 text-gray-800 text-lg shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Cake Photo - hidden until typewriter finishes --><div class="flex justify-end mb-2">
+                    <img id="cake-photo" 
+                         src="https://placehold.co/300x200/FFC0CB/333333?text=Birthday+Cake" 
+                         alt="Birthday Cake" 
+                         class="max-w-[70%] rounded-lg shadow-md opacity-0 transition-opacity duration-500 ease-in"
+                         style="max-width: 250px;">
+                </div>
+            </div>
+
+            <!-- WhatsApp Footer (input area dummy) --><div class="w-full bg-gray-200 py-3 px-4 flex items-center shadow-inner z-10">
+                <input type="text" placeholder="Type a message" class="flex-1 rounded-full py-2 px-4 bg-white border border-gray-300 focus:outline-none text-lg">
+                <button class="ml-3 p-2 bg-teal-500 rounded-full text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                        <path d="M3.478 2.405a.75.75 0 0 0-.921.947l3.065 10.021a.75.75 0 0 0 1.26.048L17.75 6.75l-8.25 8.25a.75.75 0 0 0-.048 1.26l10.02 3.065a.75.75 0 0 0 .947-.921L21.75 6a.75.75 0 0 0-.921-.947L3.478 2.405Z" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- A button to go back to the start --><div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
+                <button 
+                    onclick="showPage('page-1')"
+                    class="mt-12 px-8 py-4 bg-gray-600 text-white font-bold text-lg rounded-full shadow-xl transform transition-all duration-300 hover:scale-110 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75"
+                >
+                    Go Back to Start
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 
+      JavaScript for Page Navigation 
+      This script controls hiding and showing the pages.
+    --><script>
+        // --- Typewriter Function ---
+        // This function types out text into an element, char by char.
+        // It also adds a blinking cursor at the end.
+        function startTypewriter(element, text, speed, onComplete = null) {
+            if (!element) return;
+            
+            // Clear any existing text and cursor
+            element.innerHTML = ''; 
+            
+            let i = 0;
+            let cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            element.appendChild(cursor);
+
+            function type() {
+                if (i < text.length) {
+                    // Check for HTML tags to insert them directly
+                    if (text.substring(i, i + 3) === '<br') {
+                        cursor.insertAdjacentHTML('beforebegin', '<br>');
+                        i += 4; // Skip '<br>'
+                        if (text.charAt(i) === '/') i++; // Skip '/' if present (for <br/>)
+                        if (text.charAt(i) === '>') i++; // Skip '>'
+                    } else if (text.substring(i, i + 4) === '<str') { // For <strong>
+                        cursor.insertAdjacentHTML('beforebegin', '<strong>');
+                        i += 8; // Skip '<strong>'
+                    } else if (text.substring(i, i + 5) === '</str') { // For </strong>
+                        cursor.insertAdjacentHTML('beforebegin', '</strong>');
+                        i += 9; // Skip '</strong>'
+                    } else {
+                        // Insert the character *before* the cursor
+                        cursor.insertAdjacentText('beforebegin', text.charAt(i));
+                        i++;
+                    }
+                    setTimeout(type, speed);
+                } else {
+                    // Typing done! Remove cursor if not a block element
+                    if (!['H1', 'H2', 'P'].includes(element.tagName) || element.tagName === 'P') {
+                       // cursor.remove(); // Keep cursor for a more authentic typing feel
+                    }
+                    if (onComplete) {
+                        onComplete(); // Call the next function if one was provided
+                    }
+                }
+            }
+            type(); // Start the typing
+        }
+
+
+        // --- Page Navigation Function ---
+        // This function now handles opacity fades and triggers the typewriter.
+        function showPage(pageId) {
+            // Get all page elements
+            const pages = document.querySelectorAll('.page');
+            
+            // Loop through all pages
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    // --- Show target page ---
+                    page.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                    page.classList.add('block', 'opacity-100', 'pointer-events-auto');
+                } else {
+                    // --- Hide other pages ---
+                    page.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                    page.classList.remove('block', 'opacity-100', 'pointer-events-auto');
+
+                    // Reset text on hidden pages so it can type again
+                    page.querySelectorAll('[data-text]').forEach(el => el.innerHTML = '');
+                    // Hide cake image too
+                    const cakePhoto = document.getElementById('cake-photo');
+                    if (cakePhoto) {
+                        cakePhoto.classList.add('opacity-0');
+                    }
+                }
+            });
+            
+            // --- Trigger Typewriter ---
+            // Wait for the fade-in (500ms) before starting to type.
+            setTimeout(() => {
+                if (pageId === 'page-2') {
+                    const message = document.getElementById('birthday-message');
+                    
+                    // Type the message
+                    startTypewriter(message, message.dataset.text, 50);
+                } 
+                else if (pageId === 'page-3') {
+                    const msg1 = document.getElementById('whatsapp-message-1');
+                    const msg2 = document.getElementById('whatsapp-message-2');
+                    const msg3 = document.getElementById('whatsapp-message-3');
+                    const msg4 = document.getElementById('whatsapp-message-4');
+                    const msg5 = document.getElementById('whatsapp-message-5');
+                    const msg6 = document.getElementById('whatsapp-message-6');
+                    const cakePhoto = document.getElementById('cake-photo');
+
+                    // Type the WhatsApp messages in sequence
+                    startTypewriter(msg1, msg1.dataset.text, 60, () => {
+                        startTypewriter(msg2, msg2.dataset.text, 60, () => {
+                            startTypewriter(msg3, msg3.dataset.text, 60, () => {
+                                startTypewriter(msg4, msg4.dataset.text, 60, () => {
+                                    startTypewriter(msg5, msg5.dataset.text, 60, () => {
+                                        startTypewriter(msg6, msg6.dataset.text, 60, () => {
+                                            // After *last* message is typed, fade in the cake photo
+                                            if (cakePhoto) {
+                                                cakePhoto.classList.remove('opacity-0');
+                                            }
+                                        });
+                                    });
+                                });
+                            });
+                        });
+                    });
+                }
+            }, 500); // This delay matches the CSS transition time
+        }
+    </script>
+
+</body>
+</html>
